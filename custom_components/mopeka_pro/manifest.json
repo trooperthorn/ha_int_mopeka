@@ -72,6 +72,6 @@
   "integration_type": "device",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/trooperthorn/ha_int_mopeka/issues",
-  "requirements": ["mopeka-iot-ble==1.0.0"],
+  "requirements": ["mopeka-iot-ble>=1.0.0"],
   "version": "2026.12.06.1"
 }

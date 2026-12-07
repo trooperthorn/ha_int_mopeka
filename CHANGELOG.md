@@ -13,7 +13,7 @@ First release of the trooperthorn fork, Mopeka Pro, forked from Mopeka Enhanced 
 ### 🛠️Changed
 
 - Renamed the domain from `mopeka` to `mopeka_pro` and the integration to Mopeka Pro, so it runs next to core `mopeka` instead of replacing it.
-- Pinned `mopeka-iot-ble==1.0.0`, the version core 2026.12.0 pins, because both integrations share one Python environment.
+- Required `mopeka-iot-ble>=1.0.0`, a floor at the version core 2026.12.0 pins, because both integrations share one Python environment and hassfest rejects an exact pin of a package core ships.
 - Removed the Pro-200B compatibility shim; `mopeka-iot-ble` 1.0.0 supports device type `0x12` natively.
 - Raised the minimum Home Assistant version to 2026.12.0.
 - Switched to calendar versions (`YYYY.MM.DD.N`).

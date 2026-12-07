@@ -6,7 +6,7 @@ Mopeka Pro is trooperthorn's fork of Mopeka Enhanced (bb12489/mopeka-enhanced), 
 
 Two invariants are specific to the fork:
 
-- The `mopeka-iot-ble` requirement in `manifest.json` is an exact pin that must equal the pin in core's own `homeassistant/components/mopeka/manifest.json` for the Home Assistant release named in `hacs.json`. Both integrations install into one Python environment. Move the pin, `requirements-dev.txt`, and the literals in `.github/workflows/test.yml` together, and only when core moves its pin.
+- The `mopeka-iot-ble` requirement in `manifest.json` is a floor (`>=`) equal to the pin in core's own `homeassistant/components/mopeka/manifest.json` for the Home Assistant release named in `hacs.json`, and `requirements-dev.txt` pins exactly that version. Both integrations install into one Python environment, and hassfest rejects an exact pin of a package core ships, so the floor lets this integration use whatever version core installs. Move the floor, `requirements-dev.txt`, `hacs.json`, and the literals in `.github/workflows/test.yml` together, and only when core moves its pin.
 - The version is calendar based, `YYYY.MM.DD.N`.
 
 ## Code map

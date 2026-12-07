@@ -4,7 +4,7 @@
 [![Test](https://github.com/trooperthorn/ha_int_mopeka/actions/workflows/test.yml/badge.svg)](https://github.com/trooperthorn/ha_int_mopeka/actions/workflows/test.yml) [![Validate](https://github.com/trooperthorn/ha_int_mopeka/actions/workflows/validate.yml/badge.svg)](https://github.com/trooperthorn/ha_int_mopeka/actions/workflows/validate.yml)
 <!-- ha-marketplace:exclude-end -->
 
-Mopeka Pro is a fork of [Mopeka Enhanced](https://github.com/bb12489/mopeka-enhanced) (`bb12489/mopeka-enhanced`, forked at release v0.4.4) for Mopeka Bluetooth tank sensors. It keeps upstream's tank presets, guided setup, and fill and remaining-volume sensors, and changes how the code is delivered: it runs under its own domain, `mopeka_pro`, next to Home Assistant's core `mopeka` integration instead of replacing it, and it pins its one Python dependency to the exact version core uses.
+Mopeka Pro is a fork of [Mopeka Enhanced](https://github.com/bb12489/mopeka-enhanced) (`bb12489/mopeka-enhanced`, forked at release v0.4.4) for Mopeka Bluetooth tank sensors. It keeps upstream's tank presets, guided setup, and fill and remaining-volume sensors, and changes how the code is delivered: it runs under its own domain, `mopeka_pro`, next to Home Assistant's core `mopeka` integration instead of replacing it, and it ties its one Python dependency to the version core installs.
 
 Home Assistant 2026.12.0 or newer is required.
 
@@ -18,7 +18,7 @@ Upstream Mopeka Enhanced also registers itself as `mopeka`, the domain of a core
 
 ### A single-maintainer upstream that moves fast
 
-Upstream has one maintainer, describes itself as under active, heavy development, and says it was built with AI coding assistance. None of that is a defect, and the code works, but it means releases arrive often and are reviewed by one person. Its manifest also declared `mopeka-iot-ble>=0.8.0`, an open range. Pulling upstream changes into this fork through a reviewed merge, and pinning the library exactly, gives each change a second reader before it runs.
+Upstream has one maintainer, describes itself as under active, heavy development, and says it was built with AI coding assistance. None of that is a defect, and the code works, but it means releases arrive often and are reviewed by one person. Its manifest also declared `mopeka-iot-ble>=0.8.0`, a floor that predates the library release core now ships, and tested against 0.8.0. Pulling upstream changes into this fork through a reviewed merge, and testing against the exact library version core installs, gives each change a second reader before it runs.
 
 ### Coexistence with core instead of replacement
 
@@ -30,12 +30,12 @@ Because upstream shadows `mopeka`, there is no way to run it and core side by si
 | --- | --- | --- |
 | Domain and folder | `mopeka`, `custom_components/mopeka` | `mopeka_pro`, `custom_components/mopeka_pro` |
 | Name | Mopeka | Mopeka Pro |
-| `mopeka-iot-ble` | `>=0.8.0` (open range) | `==1.0.0`, equal to core 2026.12.0's own pin |
+| `mopeka-iot-ble` | `>=0.8.0`, tested against 0.8.0 | `>=1.0.0`, a floor at core 2026.12.0's own pin, tested against exactly 1.0.0 |
 | Pro-200B compatibility shim | `_mopeka_iot_ble_compat.py` patched device type `0x12` into the library at import | Removed. `mopeka-iot-ble` 1.0.0 ships that exact table entry, and the shim mutated a module core's `mopeka` also imports. A test proves the pinned library supports `0x12` |
 | Version | `0.4.4` | Calendar based, `YYYY.MM.DD.N` |
 | `hacs.json` minimum | 2026.10.0 | 2026.12.0, the release whose library pin this fork matches |
 | Manifest | | `codeowners`, `documentation`, and `issue_tracker` point here; `categories: ["energy"]` and `connectivity: ["bluetooth"]` added, matching core |
-| CI | hassfest, HACS, ruff, mypy, both test suites on the community harness | The same checks with every action pinned by commit, on `pytest-homeassistant` 2026.12.0, plus asserts that the installed core, harness, and library versions equal the pins |
+| CI | hassfest, HACS, ruff, mypy, both test suites on the community harness | The same checks with every action pinned by commit, on `pytest-homeassistant` 2026.12.0, plus asserts that the installed core, harness, and library versions equal the test pins and that the manifest floor equals core's pin |
 
 Unchanged: the Bluetooth matchers, every tank preset, the sensor math, the config, reconfigure, and options flows, the translations, and the config entry data keys.
 
@@ -49,19 +49,25 @@ Set the sensor up under Mopeka Pro, and choose **Ignore** on the core Mopeka dis
 
 Configuring the same sensor under both integrations is possible, because both only listen to broadcast advertisements and neither connects to the sensor, but it creates two sets of entities for one tank. This has not been tested.
 
-### Both integrations share one Python environment, so the pins must match
+### Both integrations share one Python environment, so this one follows core's version
 
-Home Assistant installs every integration's requirements into the same Python environment. It processes core `mopeka`'s requirement whenever it loads that integration's config flow, which includes every core discovery flow, even one that ends up aborted because the sensor is ignored (`_load_integration` in `homeassistant/config_entries.py` calls `async_process_deps_reqs` before the flow runs; verified at tag 2026.12.0). If the two manifests named different exact versions, each integration would ask for its own version whenever it loaded. Matching core's pin avoids that.
+Home Assistant installs every integration's requirements into the same Python environment. It processes core `mopeka`'s requirement whenever it loads that integration's config flow, which includes every core discovery flow, even one that ends up aborted because the sensor is ignored (`_load_integration` in `homeassistant/config_entries.py` calls `async_process_deps_reqs` before the flow runs; verified at tag 2026.12.0). Two integrations that named different exact versions would each ask for their own version whenever they loaded.
 
-Facts behind the pin, verified on 2026-12-06:
+The manifest therefore declares `mopeka-iot-ble>=1.0.0`: a floor at the version core pins, so the library core installs always satisfies it, and this integration never asks pip for a different one. An exact `==1.0.0` was the first choice and is what CI tests against, but hassfest rejects it. Its custom-integration requirements check (`script/hassfest/requirements.py`, verified at tag 2026.12.0) refuses an exact pin of any package core depends on, because that pin starts a version fight the day core bumps the package, and suggests exactly this floor instead.
+
+Facts behind the requirement, verified on 2026-12-06:
 
 - Core 2026.12.0 pins `mopeka-iot-ble==1.0.0` in `homeassistant/components/mopeka/manifest.json` at tag `2026.12.0`.
-- `mopeka-iot-ble` does not appear in that release's `homeassistant/package_constraints.txt`, so an exact pin in a custom manifest cannot conflict with core's constraint file.
+- `mopeka-iot-ble` does not appear in that release's `homeassistant/package_constraints.txt`.
 - `mopeka-iot-ble` 1.0.0 lists device type `0x12` (Pro-200B) in `mopeka_iot_ble.parser.DEVICE_TYPES`.
+- hassfest at that tag fails `mopeka-iot-ble==1.0.0` in a custom manifest with "pins a package Home Assistant depends on" and accepts `>=1.0.0`.
 
-Not verified: what pip does on a running Home Assistant OS install if the pins ever differed. The reasoning above predicts the two integrations would replace each other's version; it has not been observed.
+Not verified:
 
-When a core release moves its pin, this fork moves its pin, `requirements-dev.txt`, `hacs.json`, and the version literals in `.github/workflows/test.yml` in one change. Dependabot is configured to ignore `mopeka-iot-ble` so it never proposes a version core has not adopted.
+- Whether every Home Assistant installation already has `mopeka-iot-ble` installed before either integration loads. If it were missing, pip would resolve `>=1.0.0` on its own, and because the package is not in core's constraint file it could pick a newer release than core pins. Core's own `mopeka` installs `==1.0.0` the moment it runs any discovery flow, which in practice happens as soon as a Mopeka sensor is in range.
+- What pip does on a running Home Assistant OS install if two integrations ever named conflicting versions. The reasoning above predicts they would replace each other's version; it has not been observed.
+
+When a core release moves its pin, this fork moves the floor, `requirements-dev.txt`, `hacs.json`, and the version literals in `.github/workflows/test.yml` in one change, after the tests pass against the new library. Dependabot is configured to ignore `mopeka-iot-ble` so it never proposes a version core has not adopted.
 
 ## Migrating from Mopeka Enhanced (domain `mopeka`)
 

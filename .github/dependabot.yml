@@ -17,8 +17,8 @@ updates:
           - homeassistant
           - pytest-homeassistant
     ignore:
-      # The mopeka-iot-ble pin follows core's own mopeka manifest, not PyPI.
-      # Both integrations share one Python environment, so a newer release
-      # than core pins would make the two fight over the installed version.
-      # Move it by hand when a core release moves its pin.
+      # The mopeka-iot-ble test pin follows core's own mopeka manifest, not
+      # PyPI, so CI tests the library a Home Assistant install actually runs.
+      # Move it by hand, with the manifest floor, when a core release moves
+      # its pin.
       - dependency-name: mopeka-iot-ble
