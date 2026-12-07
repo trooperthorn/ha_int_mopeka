@@ -382,7 +382,10 @@ def _load_module(module_name: str, path: Path):
     module = importlib.util.module_from_spec(spec)
     sys.modules[module_name] = module
 
-    if sys.version_info < (3, 10) and module_name == "custom_components.mopeka.sensor":
+    if (
+        sys.version_info < (3, 10)
+        and module_name == "custom_components.mopeka_pro.sensor"
+    ):
         source = path.read_text(encoding="utf-8")
         marker = "class MopekaBluetoothSensorEntity("
         if marker in source:
@@ -397,7 +400,7 @@ def _load_module(module_name: str, path: Path):
 
     if (
         sys.version_info < (3, 12)
-        and module_name == "custom_components.mopeka.__init__"
+        and module_name == "custom_components.mopeka_pro.__init__"
     ):
         source = path.read_text(encoding="utf-8")
         source = re.sub(
@@ -421,20 +424,22 @@ def sensor_module():
 
     repo_root = Path(__file__).resolve().parents[1]
     custom_components_path = repo_root / "custom_components"
-    mopeka_path = custom_components_path / "mopeka"
+    mopeka_path = custom_components_path / "mopeka_pro"
 
     cc_pkg = types.ModuleType("custom_components")
     cc_pkg.__path__ = [str(custom_components_path)]
     sys.modules["custom_components"] = cc_pkg
 
-    mopeka_pkg = types.ModuleType("custom_components.mopeka")
+    mopeka_pkg = types.ModuleType("custom_components.mopeka_pro")
     mopeka_pkg.__path__ = [str(mopeka_path)]
     mopeka_pkg.MopekaConfigEntry = object
-    sys.modules["custom_components.mopeka"] = mopeka_pkg
+    sys.modules["custom_components.mopeka_pro"] = mopeka_pkg
 
-    _load_module("custom_components.mopeka.const", mopeka_path / "const.py")
-    _load_module("custom_components.mopeka.device", mopeka_path / "device.py")
-    return _load_module("custom_components.mopeka.sensor", mopeka_path / "sensor.py")
+    _load_module("custom_components.mopeka_pro.const", mopeka_path / "const.py")
+    _load_module("custom_components.mopeka_pro.device", mopeka_path / "device.py")
+    return _load_module(
+        "custom_components.mopeka_pro.sensor", mopeka_path / "sensor.py"
+    )
 
 
 @pytest.fixture(scope="session")
@@ -442,27 +447,27 @@ def const_module():
     _install_stubs()
     repo_root = Path(__file__).resolve().parents[1]
     custom_components_path = repo_root / "custom_components"
-    mopeka_path = custom_components_path / "mopeka"
+    mopeka_path = custom_components_path / "mopeka_pro"
 
     cc_pkg = types.ModuleType("custom_components")
     cc_pkg.__path__ = [str(custom_components_path)]
     sys.modules["custom_components"] = cc_pkg
 
-    mopeka_pkg = types.ModuleType("custom_components.mopeka")
+    mopeka_pkg = types.ModuleType("custom_components.mopeka_pro")
     mopeka_pkg.__path__ = [str(mopeka_path)]
     mopeka_pkg.MopekaConfigEntry = object
-    sys.modules["custom_components.mopeka"] = mopeka_pkg
+    sys.modules["custom_components.mopeka_pro"] = mopeka_pkg
 
-    return _load_module("custom_components.mopeka.const", mopeka_path / "const.py")
+    return _load_module("custom_components.mopeka_pro.const", mopeka_path / "const.py")
 
 
 @pytest.fixture(scope="session")
 def config_flow_module(const_module):
     _install_stubs()
     repo_root = Path(__file__).resolve().parents[1]
-    mopeka_path = repo_root / "custom_components" / "mopeka"
+    mopeka_path = repo_root / "custom_components" / "mopeka_pro"
     return _load_module(
-        "custom_components.mopeka.config_flow", mopeka_path / "config_flow.py"
+        "custom_components.mopeka_pro.config_flow", mopeka_path / "config_flow.py"
     )
 
 
@@ -470,17 +475,19 @@ def config_flow_module(const_module):
 def device_module(const_module):
     _install_stubs()
     repo_root = Path(__file__).resolve().parents[1]
-    mopeka_path = repo_root / "custom_components" / "mopeka"
-    return _load_module("custom_components.mopeka.device", mopeka_path / "device.py")
+    mopeka_path = repo_root / "custom_components" / "mopeka_pro"
+    return _load_module(
+        "custom_components.mopeka_pro.device", mopeka_path / "device.py"
+    )
 
 
 @pytest.fixture(scope="session")
 def integration_module(const_module):
     _install_stubs()
     repo_root = Path(__file__).resolve().parents[1]
-    mopeka_path = repo_root / "custom_components" / "mopeka"
+    mopeka_path = repo_root / "custom_components" / "mopeka_pro"
     return _load_module(
-        "custom_components.mopeka.__init__", mopeka_path / "__init__.py"
+        "custom_components.mopeka_pro.__init__", mopeka_path / "__init__.py"
     )
 
 

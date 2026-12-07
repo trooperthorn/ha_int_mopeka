@@ -1,6 +1,6 @@
 {
-  "domain": "mopeka",
-  "name": "Mopeka",
+  "domain": "mopeka_pro",
+  "name": "Mopeka Pro",
   "bluetooth": [
     {
       "connectable": false,
@@ -63,13 +63,15 @@
       "service_uuid": "0000fee5-0000-1000-8000-00805f9b34fb"
     }
   ],
-  "codeowners": ["@bb12489"],
+  "categories": ["energy"],
+  "codeowners": ["@trooperthorn"],
   "config_flow": true,
+  "connectivity": ["bluetooth"],
   "dependencies": ["bluetooth_adapters"],
-  "documentation": "https://github.com/bb12489/mopeka-enhanced",
+  "documentation": "https://github.com/trooperthorn/ha_int_mopeka",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/bb12489/mopeka-enhanced/issues",
-  "requirements": ["mopeka-iot-ble>=0.8.0"],
-  "version": "0.4.4"
+  "issue_tracker": "https://github.com/trooperthorn/ha_int_mopeka/issues",
+  "requirements": ["mopeka-iot-ble==1.0.0"],
+  "version": "2026.12.06.1"
 }

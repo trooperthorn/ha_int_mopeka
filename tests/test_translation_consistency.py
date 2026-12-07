@@ -34,7 +34,7 @@ def test_all_propane_presets_have_translation_label(const_module):
     """Every entry in PROPANE_TANK_SIZES (except CUSTOM) must have a label in en.json."""
     root = Path(__file__).resolve().parents[1]
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
     options = en["entity"]["sensor"]["propane_preset"]["state"]
     missing = [
@@ -59,9 +59,11 @@ def test_every_sensor_description_has_a_matching_strings_json_entity_name(
     at runtime.
     """
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
 
     for key, description in sensor_module.SENSOR_DESCRIPTIONS.items():
@@ -81,9 +83,11 @@ def test_tank_volume_sensor_name_reflects_remaining_amount():
     reading like a spec value.
     """
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
 
     assert strings["entity"]["sensor"]["tank_volume"]["name"] == "Tank volume remaining"
@@ -97,9 +101,11 @@ def test_tank_volume_sensor_name_reflects_remaining_amount():
 
 def test_capacity_unit_selector_has_all_expected_options():
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
 
     strings_options = strings["selector"]["tank_capacity_unit"]["options"]
@@ -112,7 +118,9 @@ def test_capacity_unit_selector_has_all_expected_options():
 
 def test_custom_step_contains_capacity_unit_label_and_description():
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
 
     custom_step = strings["config"]["step"]["custom_height"]
     assert "tank_capacity_unit" in custom_step["data"]
@@ -121,9 +129,11 @@ def test_custom_step_contains_capacity_unit_label_and_description():
 
 def test_invalid_number_error_is_translated_in_strings_and_en_json():
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
 
     assert strings["config"]["error"]["invalid_number"]
@@ -136,9 +146,11 @@ def test_top_mount_sensor_height_field_present_in_strings_and_en_json():
     own dedicated preset-path step (top_mount_height / reconfigure_top_mount_height).
     """
     root = Path(__file__).resolve().parents[1]
-    strings = json.loads((root / "custom_components/mopeka/strings.json").read_text())
+    strings = json.loads(
+        (root / "custom_components/mopeka_pro/strings.json").read_text()
+    )
     en = json.loads(
-        (root / "custom_components/mopeka/translations/en.json").read_text()
+        (root / "custom_components/mopeka_pro/translations/en.json").read_text()
     )
 
     custom_height_steps = [

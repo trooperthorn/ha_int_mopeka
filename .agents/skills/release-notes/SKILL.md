@@ -5,6 +5,12 @@ description: Cut a new release for the mopeka-enhanced Home Assistant integratio
 
 # Release Notes for mopeka-enhanced
 
+> Fork note (trooperthorn/ha_int_mopeka): this skill describes the upstream
+> maintainer's process and is kept so upstream merges stay clean. In this fork the
+> version is calendar based (`YYYY.MM.DD.N`, tag `vYYYY.MM.DD.N`), the stub suite
+> runs with `-p no:pytest_homeassistant`, and work lands through pull requests, not
+> direct pushes to `main`. Read `README.md` "Releases" before cutting a release.
+
 This repo auto-generates GitHub Releases from `CHANGELOG.md` when a `vX.Y.Z` tag is
 pushed (see `.github/workflows/release.yml` / `create-tag.yml`). The release body is
 extracted verbatim from the `## [X.Y.Z]` section of `CHANGELOG.md` via an `awk` block
@@ -55,7 +61,7 @@ IS the release note** — write it exactly as you want it to appear on GitHub.
 3. Rewrite/condense those entries into the brief bullet style above under
    `## [X.Y.Z] - YYYY-MM-DD` (get today's date with `date +%Y-%m-%d`), replacing the
    `[Unreleased]` heading.
-4. Bump the version in `custom_components/mopeka/manifest.json` (`"version": "X.Y.Z"`).
+4. Bump the version in `custom_components/mopeka_pro/manifest.json` (`"version": "X.Y.Z"`).
 5. `git fetch origin` and check `git status -sb` — if origin/main has moved, merge it in
    and resolve conflicts before proceeding (don't tag a branch that isn't in sync).
 6. Run the test/lint suite to confirm nothing broke:

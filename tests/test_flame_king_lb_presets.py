@@ -117,7 +117,7 @@ def test_flame_king_labels_present_in_all_translation_files(const_module):
     import json
     from pathlib import Path
 
-    root = Path(__file__).resolve().parents[1] / "custom_components/mopeka"
+    root = Path(__file__).resolve().parents[1] / "custom_components/mopeka_pro"
     for rel in ("strings.json", "translations/en.json", "translations/de.json"):
         text = (root / rel).read_text()
         data = json.loads(text)

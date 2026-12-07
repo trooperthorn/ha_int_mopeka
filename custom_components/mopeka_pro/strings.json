@@ -14,11 +14,11 @@
     "step": {
       "bluetooth_confirm": {
         "data": {
-          "medium_type": "[%key:component::mopeka::config::step::user::data::medium_type%]",
-          "top_mount": "[%key:component::mopeka::config::step::user::data::top_mount%]"
+          "medium_type": "[%key:component::mopeka_pro::config::step::user::data::medium_type%]",
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data::top_mount%]"
         },
         "data_description": {
-          "top_mount": "[%key:component::mopeka::config::step::user::data_description::top_mount%]"
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data_description::top_mount%]"
         },
         "description": "[%key:component::bluetooth::config::step::bluetooth_confirm::description%]"
       },
@@ -46,46 +46,46 @@
       },
       "reconfigure": {
         "data": {
-          "medium_type": "[%key:component::mopeka::config::step::user::data::medium_type%]",
-          "top_mount": "[%key:component::mopeka::config::step::user::data::top_mount%]"
+          "medium_type": "[%key:component::mopeka_pro::config::step::user::data::medium_type%]",
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data::top_mount%]"
         },
         "data_description": {
-          "top_mount": "[%key:component::mopeka::config::step::user::data_description::top_mount%]"
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data_description::top_mount%]"
         },
         "title": "Reconfigure Mopeka"
       },
       "reconfigure_custom_height": {
         "data": {
-          "custom_tank_height": "[%key:component::mopeka::config::step::custom_height::data::custom_tank_height%]",
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data::top_mount_sensor_height%]",
-          "tank_capacity_unit": "[%key:component::mopeka::config::step::custom_height::data::tank_capacity_unit%]",
-          "tank_capacity": "[%key:component::mopeka::config::step::custom_height::data::tank_capacity%]"
+          "custom_tank_height": "[%key:component::mopeka_pro::config::step::custom_height::data::custom_tank_height%]",
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data::top_mount_sensor_height%]",
+          "tank_capacity_unit": "[%key:component::mopeka_pro::config::step::custom_height::data::tank_capacity_unit%]",
+          "tank_capacity": "[%key:component::mopeka_pro::config::step::custom_height::data::tank_capacity%]"
         },
         "data_description": {
-          "custom_tank_height": "[%key:component::mopeka::config::step::custom_height::data_description::custom_tank_height%]",
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data_description::top_mount_sensor_height%]",
-          "tank_capacity_unit": "[%key:component::mopeka::config::step::custom_height::data_description::tank_capacity_unit%]",
-          "tank_capacity": "[%key:component::mopeka::config::step::custom_height::data_description::tank_capacity%]"
+          "custom_tank_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::custom_tank_height%]",
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::top_mount_sensor_height%]",
+          "tank_capacity_unit": "[%key:component::mopeka_pro::config::step::custom_height::data_description::tank_capacity_unit%]",
+          "tank_capacity": "[%key:component::mopeka_pro::config::step::custom_height::data_description::tank_capacity%]"
         },
-        "title": "[%key:component::mopeka::config::step::custom_height::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::custom_height::title%]"
       },
       "reconfigure_ibc_tank_config": {
         "data": {
-          "tank_size": "[%key:component::mopeka::config::step::ibc_tank_config::data::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::ibc_tank_config::data::tank_size%]"
         },
         "data_description": {
-          "tank_size": "[%key:component::mopeka::config::step::ibc_tank_config::data_description::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::ibc_tank_config::data_description::tank_size%]"
         },
-        "title": "[%key:component::mopeka::config::step::ibc_tank_config::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::ibc_tank_config::title%]"
       },
       "reconfigure_tank_config": {
         "data": {
-          "tank_size": "[%key:component::mopeka::config::step::tank_config::data::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::tank_config::data::tank_size%]"
         },
         "data_description": {
-          "tank_size": "[%key:component::mopeka::config::step::tank_config::data_description::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::tank_config::data_description::tank_size%]"
         },
-        "title": "[%key:component::mopeka::config::step::tank_config::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::tank_config::title%]"
       },
       "tank_config": {
         "data": { "tank_size": "Tank size" },
@@ -96,21 +96,21 @@
       },
       "top_mount_height": {
         "data": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data::top_mount_sensor_height%]"
         },
         "data_description": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data_description::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::top_mount_sensor_height%]"
         },
         "title": "Top-mount sensor height"
       },
       "reconfigure_top_mount_height": {
         "data": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data::top_mount_sensor_height%]"
         },
         "data_description": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data_description::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::top_mount_sensor_height%]"
         },
-        "title": "[%key:component::mopeka::config::step::top_mount_height::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::top_mount_height::title%]"
       },
       "user": {
         "data": {
@@ -334,55 +334,55 @@
     "step": {
       "custom_height": {
         "data": {
-          "custom_tank_height": "[%key:component::mopeka::config::step::custom_height::data::custom_tank_height%]",
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data::top_mount_sensor_height%]",
-          "tank_capacity_unit": "[%key:component::mopeka::config::step::custom_height::data::tank_capacity_unit%]",
-          "tank_capacity": "[%key:component::mopeka::config::step::custom_height::data::tank_capacity%]"
+          "custom_tank_height": "[%key:component::mopeka_pro::config::step::custom_height::data::custom_tank_height%]",
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data::top_mount_sensor_height%]",
+          "tank_capacity_unit": "[%key:component::mopeka_pro::config::step::custom_height::data::tank_capacity_unit%]",
+          "tank_capacity": "[%key:component::mopeka_pro::config::step::custom_height::data::tank_capacity%]"
         },
         "data_description": {
-          "custom_tank_height": "[%key:component::mopeka::config::step::custom_height::data_description::custom_tank_height%]",
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data_description::top_mount_sensor_height%]",
-          "tank_capacity_unit": "[%key:component::mopeka::config::step::custom_height::data_description::tank_capacity_unit%]",
-          "tank_capacity": "[%key:component::mopeka::config::step::custom_height::data_description::tank_capacity%]"
+          "custom_tank_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::custom_tank_height%]",
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::top_mount_sensor_height%]",
+          "tank_capacity_unit": "[%key:component::mopeka_pro::config::step::custom_height::data_description::tank_capacity_unit%]",
+          "tank_capacity": "[%key:component::mopeka_pro::config::step::custom_height::data_description::tank_capacity%]"
         },
-        "title": "[%key:component::mopeka::config::step::custom_height::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::custom_height::title%]"
       },
       "ibc_tank_config": {
         "data": {
-          "tank_size": "[%key:component::mopeka::config::step::ibc_tank_config::data::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::ibc_tank_config::data::tank_size%]"
         },
         "data_description": {
-          "tank_size": "[%key:component::mopeka::config::step::ibc_tank_config::data_description::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::ibc_tank_config::data_description::tank_size%]"
         },
-        "title": "[%key:component::mopeka::config::step::ibc_tank_config::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::ibc_tank_config::title%]"
       },
       "init": {
         "data": {
-          "medium_type": "[%key:component::mopeka::config::step::user::data::medium_type%]",
-          "top_mount": "[%key:component::mopeka::config::step::user::data::top_mount%]"
+          "medium_type": "[%key:component::mopeka_pro::config::step::user::data::medium_type%]",
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data::top_mount%]"
         },
         "data_description": {
-          "top_mount": "[%key:component::mopeka::config::step::user::data_description::top_mount%]"
+          "top_mount": "[%key:component::mopeka_pro::config::step::user::data_description::top_mount%]"
         },
         "title": "Configure Mopeka"
       },
       "tank_config": {
         "data": {
-          "tank_size": "[%key:component::mopeka::config::step::tank_config::data::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::tank_config::data::tank_size%]"
         },
         "data_description": {
-          "tank_size": "[%key:component::mopeka::config::step::tank_config::data_description::tank_size%]"
+          "tank_size": "[%key:component::mopeka_pro::config::step::tank_config::data_description::tank_size%]"
         },
-        "title": "[%key:component::mopeka::config::step::tank_config::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::tank_config::title%]"
       },
       "top_mount_height": {
         "data": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data::top_mount_sensor_height%]"
         },
         "data_description": {
-          "top_mount_sensor_height": "[%key:component::mopeka::config::step::custom_height::data_description::top_mount_sensor_height%]"
+          "top_mount_sensor_height": "[%key:component::mopeka_pro::config::step::custom_height::data_description::top_mount_sensor_height%]"
         },
-        "title": "[%key:component::mopeka::config::step::top_mount_height::title%]"
+        "title": "[%key:component::mopeka_pro::config::step::top_mount_height::title%]"
       }
     }
   },

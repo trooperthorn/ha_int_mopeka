@@ -7,7 +7,7 @@ from typing import Final
 
 from mopeka_iot_ble import MediumType
 
-DOMAIN = "mopeka"
+DOMAIN = "mopeka_pro"
 
 CONF_CUSTOM_TANK_HEIGHT: Final = "custom_tank_height"
 CONF_MEDIUM_TYPE: Final = "medium_type"

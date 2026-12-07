@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2026.12.06.1] - 2026-12-06
+
+First release of the trooperthorn fork, Mopeka Pro, forked from Mopeka Enhanced v0.4.4.
+
+### 🚨 Action Required
+
+- **Mopeka Enhanced users:** this is a new integration under the domain `mopeka_pro`, not an update. Existing `mopeka` entries and entities do not move. Follow the README section "Migrating from Mopeka Enhanced" to set sensors up again and rename the new entities to the old IDs.
+
+### 🛠️Changed
+
+- Renamed the domain from `mopeka` to `mopeka_pro` and the integration to Mopeka Pro, so it runs next to core `mopeka` instead of replacing it.
+- Pinned `mopeka-iot-ble==1.0.0`, the version core 2026.12.0 pins, because both integrations share one Python environment.
+- Removed the Pro-200B compatibility shim; `mopeka-iot-ble` 1.0.0 supports device type `0x12` natively.
+- Raised the minimum Home Assistant version to 2026.12.0.
+- Switched to calendar versions (`YYYY.MM.DD.N`).
+
+### ✅ Tests
+
+- Moved the end-to-end suite to the `pytest-homeassistant` 2026.12.0 harness.
+- Turned the Pro-200B shim test into a regression test against the pinned library.
+
+### ⚙️ CI
+
+- Test workflow runs ruff, mypy, and both suites, and asserts the installed core, harness, and library versions equal the pins.
+- HACS and hassfest validation pinned by commit, with a weekly scheduled run.
+
+### 📚 Docs
+
+- README explains why the fork exists, how it coexists with core `mopeka`, and how to migrate.
+
 ## [0.4.4] - 2026-11-15
 
 ### 🚨 Action Required

@@ -1,7 +1,7 @@
 ## Tank Preset Addition
 
 Thanks for contributing a new tank preset! Fill out the sections below before submitting.
-All preset data lives in `custom_components/mopeka/const.py` — no config flow or sensor logic changes
+All preset data lives in `custom_components/mopeka_pro/const.py`; no config flow or sensor logic changes
 are needed for a standard preset addition.
 
 ---
@@ -65,13 +65,13 @@ Source: where did you get the empty/full values?
 
 Every preset PR must touch all of the following. Check each item off once done.
 
-- [ ] Added the preset key to `TankSize` (enum) in `custom_components/mopeka/const.py`
-- [ ] Added the preset to `PROPANE_TANK_SIZES` **or** `IBC_TANK_SIZES` in `custom_components/mopeka/const.py` (propane presets go in `PROPANE_TANK_SIZES`; IBC and other-medium presets go in `IBC_TANK_SIZES`)
-- [ ] Added `(empty_mm, full_mm)` to `TANK_SIZE_RANGES` **or** `IBC_TANK_SIZE_RANGES` in `custom_components/mopeka/const.py`
-- [ ] Added the gallon capacity to `TANK_SIZE_CAPACITIES` in `custom_components/mopeka/const.py`
+- [ ] Added the preset key to `TankSize` (enum) in `custom_components/mopeka_pro/const.py`
+- [ ] Added the preset to `PROPANE_TANK_SIZES` **or** `IBC_TANK_SIZES` in `custom_components/mopeka_pro/const.py` (propane presets go in `PROPANE_TANK_SIZES`; IBC and other-medium presets go in `IBC_TANK_SIZES`)
+- [ ] Added `(empty_mm, full_mm)` to `TANK_SIZE_RANGES` **or** `IBC_TANK_SIZE_RANGES` in `custom_components/mopeka_pro/const.py`
+- [ ] Added the gallon capacity to `TANK_SIZE_CAPACITIES` in `custom_components/mopeka_pro/const.py`
 - [ ] Added the preset to `HORIZONTAL_TANK_SIZES` **only if the tank is horizontal** (this enables non-linear fill geometry)
-- [ ] Added selector and diagnostic-sensor labels in `custom_components/mopeka/strings.json` (`selector.tank_size.options` **and** `entity.sensor.propane_preset.state`)
-- [ ] Mirrored those labels in `custom_components/mopeka/translations/en.json` (same two locations)
+- [ ] Added selector and diagnostic-sensor labels in `custom_components/mopeka_pro/strings.json` (`selector.tank_size.options` **and** `entity.sensor.propane_preset.state`)
+- [ ] Mirrored those labels in `custom_components/mopeka_pro/translations/en.json` (same two locations)
 - [ ] Added a release note entry in `CHANGELOG.md` describing the new preset(s) and their source
 - [ ] Updated `README.md` only if the preset warrants a note in the documentation
 
@@ -90,9 +90,9 @@ Every preset PR must touch all of the following. Check each item off once done.
 
 Please confirm the following to keep the PR scope tight:
 
-- [ ] This PR does **not** bump the version in `custom_components/mopeka/manifest.json` — version bumps are done by the maintainer at release time
-- [ ] This PR does **not** modify `custom_components/mopeka/config_flow.py` — the selector lists are driven dynamically from `PROPANE_TANK_SIZES` / `IBC_TANK_SIZES`; no flow changes are needed for standard presets
-- [ ] If this is a horizontal preset, the `full_mm` value is the **inner diameter** (not tank length), consistent with the existing horizontal presets in `custom_components/mopeka/sensor.py`
+- [ ] This PR does **not** bump the version in `custom_components/mopeka_pro/manifest.json`; version bumps are done by the maintainer at release time
+- [ ] This PR does **not** modify `custom_components/mopeka_pro/config_flow.py`; the selector lists are driven dynamically from `PROPANE_TANK_SIZES` / `IBC_TANK_SIZES`; no flow changes are needed for standard presets
+- [ ] If this is a horizontal preset, the `full_mm` value is the **inner diameter** (not tank length), consistent with the existing horizontal presets in `custom_components/mopeka_pro/sensor.py`
 
 ---
 

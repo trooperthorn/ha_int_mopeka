@@ -1,0 +1,48 @@
+# Lint, type check, and both pytest suites on every push and pull request.
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: pytest (Python 3.14)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install the test harness and pinned tools
+        run: pip install -r requirements-dev.txt
+      # pytest-homeassistant pins the core it was released with, and the
+      # manifest pins mopeka-iot-ble to the version that core pins for its own
+      # mopeka integration. Keep these literals in step with requirements-dev.txt
+      # and the manifest by hand; computing them would follow whatever pip chose.
+      - name: Verify runtime versions
+        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant'), version('mopeka-iot-ble')); assert version('homeassistant') == '2026.12.0'; assert version('pytest-homeassistant') == '2026.12.0'; assert version('mopeka-iot-ble') == '1.0.0'; assert sys.version_info >= (3, 14, 2), sys.version"
+      - name: Verify the manifest pin matches the installed library
+        run: python -c "import json; reqs = json.load(open('custom_components/mopeka_pro/manifest.json'))['requirements']; assert reqs == ['mopeka-iot-ble==1.0.0'], reqs"
+      - name: Lint
+        run: ruff check custom_components tests tests_integration
+      - name: Check formatting
+        run: ruff format --check custom_components tests tests_integration
+      - name: Type check
+        run: mypy
+      # The two suites must run in separate processes: tests/ replaces
+      # homeassistant.* in sys.modules with stubs and disables the harness
+      # plugin, while tests_integration/ runs against the real harness.
+      - name: Unit tests (stub suite)
+        run: pytest -p no:pytest_homeassistant -q tests
+      - name: End-to-end tests (real Home Assistant)
+        run: pytest -q tests_integration
